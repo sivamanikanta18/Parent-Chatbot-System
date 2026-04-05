@@ -13,10 +13,14 @@ const Dashboard = () => {
   const [finance, setFinance] = useState(null);
   const [notifications, setNotifications] = useState([]);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const loadData = async () => {
-      if (!studentId) return;
+      if (!studentId) {
+        setLoading(false);
+        return;
+      }
 
       try {
         const [attendanceRes, cgpaRes, financeRes, notifyRes] = await Promise.all([
@@ -32,6 +36,8 @@ const Dashboard = () => {
         setNotifications(notifyRes.data.notifications || []);
       } catch (err) {
         setError(err?.response?.data?.message || "Failed to load dashboard data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -48,9 +54,31 @@ const Dashboard = () => {
       {error && <p className="mb-4 rounded-md bg-red-100 px-3 py-2 text-sm text-red-700">{error}</p>}
 
       <div className="grid gap-5 md:grid-cols-3">
-        <AttendanceCard attendance={attendance} />
-        <CGPACard performance={performance} />
-        <FeeCard finance={finance} />
+        {loading ? (
+          <>
+            <div className="university-card animate-pulse rounded-xl p-5">
+              <div className="h-4 w-24 rounded bg-slate-200"></div>
+              <div className="mt-4 h-8 w-16 rounded bg-slate-200"></div>
+              <div className="mt-2 h-3 w-32 rounded bg-slate-200"></div>
+            </div>
+            <div className="university-card animate-pulse rounded-xl p-5">
+              <div className="h-4 w-24 rounded bg-slate-200"></div>
+              <div className="mt-4 h-8 w-16 rounded bg-slate-200"></div>
+              <div className="mt-2 h-3 w-32 rounded bg-slate-200"></div>
+            </div>
+            <div className="university-card animate-pulse rounded-xl p-5">
+              <div className="h-4 w-24 rounded bg-slate-200"></div>
+              <div className="mt-4 h-8 w-16 rounded bg-slate-200"></div>
+              <div className="mt-2 h-3 w-32 rounded bg-slate-200"></div>
+            </div>
+          </>
+        ) : (
+          <>
+            <AttendanceCard attendance={attendance} />
+            <CGPACard performance={performance} />
+            <FeeCard finance={finance} />
+          </>
+        )}
       </div>
 
       <section className="mt-8 university-card rounded-xl p-5" id="notifications-section">

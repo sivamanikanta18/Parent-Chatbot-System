@@ -29,9 +29,9 @@ const students = [
   {
     name: "POTHURAJU SIVAMANIKANTA",
     studentId: "231FA04332",
-    mobileNumber: "9001102222",
-    email: "231fa04332@gmail.com",
-    parentEmail: "231fa04332@gmail.com",
+    mobileNumber: "7093793508",
+    email: "sivamanikanta92005@gmail.com",
+    parentEmail: "sivamanikanta92005@gmail.com",
     department: "CSE",
     year: 3,
     password: "123456",
